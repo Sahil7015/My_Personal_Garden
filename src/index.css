@@ -1,0 +1,313 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Notion-like Knowledge Base Design System
+   Clean, minimal, focused on content with warm accents
+   All colors in HSL format */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    /* Core backgrounds - warm off-whites */
+    --background: 40 20% 98%;
+    --foreground: 220 20% 14%;
+
+    /* Sidebar - subtle cool gray */
+    --sidebar-bg: 220 14% 96%;
+    --sidebar-hover: 220 14% 92%;
+    --sidebar-active: 220 14% 88%;
+
+    /* Cards and surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 14%;
+
+    /* Primary - warm amber accent */
+    --primary: 32 95% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-muted: 32 60% 95%;
+
+    /* Secondary - neutral slate */
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 20% 25%;
+
+    /* Muted elements */
+    --muted: 220 14% 95%;
+    --muted-foreground: 220 10% 50%;
+
+    /* Accent for subtle highlights */
+    --accent: 32 40% 96%;
+    --accent-foreground: 32 80% 35%;
+
+    /* Destructive - soft red */
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders - very subtle */
+    --border: 220 14% 90%;
+    --border-strong: 220 14% 82%;
+    --input: 220 14% 90%;
+    --ring: 32 95% 50%;
+
+    --radius: 0.5rem;
+
+    /* Editor specific */
+    --editor-bg: 40 20% 99%;
+    --preview-bg: 0 0% 100%;
+    --code-bg: 220 14% 96%;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(220 20% 14% / 0.03);
+    --shadow-md: 0 4px 6px -1px hsl(220 20% 14% / 0.05), 0 2px 4px -2px hsl(220 20% 14% / 0.03);
+    --shadow-lg: 0 10px 15px -3px hsl(220 20% 14% / 0.08), 0 4px 6px -4px hsl(220 20% 14% / 0.03);
+
+    /* Sidebar variables */
+    --sidebar-background: 220 14% 96%;
+    --sidebar-foreground: 220 20% 25%;
+    --sidebar-primary: 32 95% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 92%;
+    --sidebar-accent-foreground: 220 20% 14%;
+    --sidebar-border: 220 14% 90%;
+    --sidebar-ring: 32 95% 50%;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 220 14% 96%;
+
+    --sidebar-bg: 220 20% 8%;
+    --sidebar-hover: 220 20% 14%;
+    --sidebar-active: 220 20% 18%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 220 14% 96%;
+
+    --popover: 220 20% 12%;
+    --popover-foreground: 220 14% 96%;
+
+    --primary: 32 95% 55%;
+    --primary-foreground: 220 20% 10%;
+    --primary-muted: 32 30% 18%;
+
+    --secondary: 220 20% 18%;
+    --secondary-foreground: 220 14% 90%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 220 14% 60%;
+
+    --accent: 32 30% 18%;
+    --accent-foreground: 32 80% 70%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 18%;
+    --border-strong: 220 20% 25%;
+    --input: 220 20% 18%;
+    --ring: 32 95% 55%;
+
+    --editor-bg: 220 20% 11%;
+    --preview-bg: 220 20% 12%;
+    --code-bg: 220 20% 8%;
+
+    --sidebar-background: 220 20% 8%;
+    --sidebar-foreground: 220 14% 90%;
+    --sidebar-primary: 32 95% 55%;
+    --sidebar-primary-foreground: 220 20% 10%;
+    --sidebar-accent: 220 20% 14%;
+    --sidebar-accent-foreground: 220 14% 96%;
+    --sidebar-border: 220 20% 18%;
+    --sidebar-ring: 32 95% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border-strong rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+}
+
+@layer components {
+  /* Editor textarea styling */
+  .editor-textarea {
+    @apply w-full h-full resize-none bg-transparent p-6 text-base leading-relaxed;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .editor-textarea:focus {
+    @apply outline-none;
+  }
+
+  .editor-textarea::placeholder {
+    @apply text-muted-foreground/60;
+  }
+
+  /* Markdown preview styling */
+  .markdown-preview {
+    @apply prose prose-slate max-w-none p-6;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  .markdown-preview h1 {
+    @apply text-3xl font-bold mb-4 mt-6 first:mt-0 text-foreground;
+  }
+
+  .markdown-preview h2 {
+    @apply text-2xl font-semibold mb-3 mt-5 text-foreground;
+  }
+
+  .markdown-preview h3 {
+    @apply text-xl font-semibold mb-2 mt-4 text-foreground;
+  }
+
+  .markdown-preview p {
+    @apply mb-4 leading-relaxed text-foreground/90;
+  }
+
+  .markdown-preview a {
+    @apply text-primary hover:underline;
+  }
+
+  .markdown-preview code {
+    @apply px-1.5 py-0.5 rounded text-sm font-mono;
+    background-color: hsl(var(--code-bg));
+  }
+
+  .markdown-preview pre {
+    @apply p-4 rounded-lg overflow-x-auto my-4;
+    background-color: hsl(var(--code-bg));
+  }
+
+  .markdown-preview pre code {
+    @apply bg-transparent p-0;
+  }
+
+  .markdown-preview ul,
+  .markdown-preview ol {
+    @apply mb-4 pl-6;
+  }
+
+  .markdown-preview ul {
+    @apply list-disc;
+  }
+
+  .markdown-preview ol {
+    @apply list-decimal;
+  }
+
+  .markdown-preview li {
+    @apply mb-1 text-foreground/90;
+  }
+
+  .markdown-preview blockquote {
+    @apply border-l-4 border-primary/40 pl-4 italic my-4 text-muted-foreground;
+  }
+
+  .markdown-preview hr {
+    @apply my-6 border-border;
+  }
+
+  .markdown-preview table {
+    @apply w-full border-collapse my-4;
+  }
+
+  .markdown-preview th,
+  .markdown-preview td {
+    @apply border border-border px-3 py-2 text-left;
+  }
+
+  .markdown-preview th {
+    @apply bg-muted font-semibold;
+  }
+
+  .markdown-preview img {
+    @apply max-w-full h-auto rounded-lg my-4;
+  }
+
+  .markdown-preview input[type="checkbox"] {
+    @apply mr-2;
+  }
+
+  /* Note item hover effect */
+  .note-item {
+    @apply transition-all duration-150 ease-out;
+  }
+
+  .note-item:hover {
+    @apply translate-x-0.5;
+  }
+
+  /* Split view divider */
+  .split-divider {
+    @apply w-px bg-border hover:bg-primary/30 transition-colors cursor-col-resize;
+  }
+}
+
+@layer utilities {
+  /* Fade in animation */
+  .fade-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Slide in from left */
+  .slide-in-left {
+    animation: slideInLeft 0.2s ease-out;
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Glass effect for floating elements */
+  .glass {
+    @apply bg-background/80 backdrop-blur-sm;
+  }
+}
